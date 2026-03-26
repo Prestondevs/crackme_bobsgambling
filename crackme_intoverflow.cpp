@@ -55,7 +55,12 @@ int main()
 
         int input;
         std::cin >> input;
-
+        while (std::cin.fail()) {
+            std::cin.clear();
+            std::cin.ignore();
+            std::cout << "\nInvalid input. Please enter a number: ";
+            std::cin >> input;
+        }
         if (input < 0) {
             std::cout << "\nNegative values are not allowed.\n";
             std::cin.ignore();
